@@ -152,6 +152,14 @@ export function useStudentDashboard() {
           });
         }
       }
+      extractedSchedules.sort((a, b) => {
+        if (!a.scheduledAt && !b.scheduledAt) return 0;
+        if (!a.scheduledAt) return 1;
+        if (!b.scheduledAt) return -1;
+        return (
+          new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()
+        );
+      });
       setSchedules(extractedSchedules.slice(0, 3));
 
       // 4. Build Activity Log

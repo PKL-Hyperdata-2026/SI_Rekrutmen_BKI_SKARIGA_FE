@@ -22,7 +22,12 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({
           </h1>
 
           <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-            Ada <strong className="font-bold text-white">{totalVacancies > 0 ? totalVacancies : 2} Lowongan Kerja Baru</strong> minggu ini. Pastikan berkas E-Portofolio kamu sudah lengkap sebelum mengikuti tes.
+            Ada{" "}
+            <strong className="font-bold text-white">
+              {totalVacancies} Lowongan Kerja Baru
+            </strong>{" "}
+            minggu ini. Pastikan berkas E-Portofolio kamu sudah lengkap sebelum
+            mengikuti tes.
           </p>
         </div>
       </div>

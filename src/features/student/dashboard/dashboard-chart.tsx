@@ -22,17 +22,8 @@ export interface DashboardChartProps {
   isLoading?: boolean;
 }
 
-const defaultChartData: MonthlyTrendData[] = [
-  { month: "Jun", lowongan: 7, melamar: 3 },
-  { month: "Jul", lowongan: 3, melamar: 5 },
-  { month: "Aug", lowongan: 4, melamar: 8 },
-  { month: "Sept", lowongan: 5, melamar: 4 },
-  { month: "Oct", lowongan: 8, melamar: 5 },
-  { month: "Nov", lowongan: 0, melamar: 0 },
-];
-
 export const DashboardChart: React.FC<DashboardChartProps> = ({
-  data = defaultChartData,
+  data = [],
   isLoading = false,
 }) => {
   if (isLoading) {
@@ -70,7 +61,9 @@ export const DashboardChart: React.FC<DashboardChartProps> = ({
         <div className="flex items-center gap-4 text-xs font-medium text-slate-600 self-start sm:self-center">
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-rose-400 inline-block shadow-2xs" />
-            <span className="text-xs text-slate-600 font-medium">Lowongan Kerja</span>
+            <span className="text-xs text-slate-600 font-medium">
+              Lowongan Kerja
+            </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-full bg-blue-400 inline-block shadow-2xs" />
@@ -112,8 +105,8 @@ export const DashboardChart: React.FC<DashboardChartProps> = ({
             />
 
             <YAxis
-              domain={[0, 10]}
-              ticks={[0, 2, 4, 6, 8, 10]}
+              allowDecimals={false}
+              domain={[0, "auto"]}
               axisLine={false}
               tickLine={false}
               tick={{ fill: "#94a3b8", fontSize: 11 }}
@@ -160,8 +153,18 @@ export const DashboardChart: React.FC<DashboardChartProps> = ({
               stroke="#f87171"
               strokeWidth={2}
               fill="url(#colorLowongan)"
-              dot={{ r: 3, fill: "#ffffff", stroke: "#f87171", strokeWidth: 1.5 }}
-              activeDot={{ r: 4.5, fill: "#f87171", stroke: "#ffffff", strokeWidth: 2 }}
+              dot={{
+                r: 3,
+                fill: "#ffffff",
+                stroke: "#f87171",
+                strokeWidth: 1.5,
+              }}
+              activeDot={{
+                r: 4.5,
+                fill: "#f87171",
+                stroke: "#ffffff",
+                strokeWidth: 2,
+              }}
             />
 
             <Area
@@ -171,8 +174,18 @@ export const DashboardChart: React.FC<DashboardChartProps> = ({
               stroke="#60a5fa"
               strokeWidth={2}
               fill="url(#colorMelamar)"
-              dot={{ r: 3, fill: "#ffffff", stroke: "#60a5fa", strokeWidth: 1.5 }}
-              activeDot={{ r: 4.5, fill: "#60a5fa", stroke: "#ffffff", strokeWidth: 2 }}
+              dot={{
+                r: 3,
+                fill: "#ffffff",
+                stroke: "#60a5fa",
+                strokeWidth: 1.5,
+              }}
+              activeDot={{
+                r: 4.5,
+                fill: "#60a5fa",
+                stroke: "#ffffff",
+                strokeWidth: 2,
+              }}
             />
           </AreaChart>
         </ResponsiveContainer>
