@@ -74,6 +74,7 @@ function getNotificationIcon(type: string) {
     case "application":
       return <UserPlus className="h-4 w-4 text-purple-600" />;
     case "test_schedule":
+    case "test_scheduled":
     case "test_schedule_update":
     case "test_reminder":
       return <Calendar className="h-4 w-4 text-amber-600" />;
@@ -167,6 +168,7 @@ export function Topbar() {
         );
         break;
       case "test_schedule":
+    case "test_scheduled":
       case "test_schedule_update":
       case "test_reminder":
         navigate(
